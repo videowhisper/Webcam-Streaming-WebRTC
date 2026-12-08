@@ -153,7 +153,7 @@ export function loadConfigIntoStore() {
 
       // Set the config in the store
       if (import.meta.env.DEV) console.log('Setting config in store.');
-      merged.stream = normalizeStream();
+      merged.stream = normalizeStream(merged.stream);
       store.setConfig(merged);
       
       // Only set view if different from current

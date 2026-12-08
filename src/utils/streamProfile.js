@@ -1,5 +1,20 @@
 export const FREE_PROFILE=Object.freeze({width:640,height:360,framerate:15,videoBitrate:750,audioBitrate:32});
-export function normalizeStream() { return {...FREE_PROFILE}; }
+// The Free capture size and frame rate stay fixed. A transport may require a lower bitrate.
+function boundedBitrate(value, maximum) {
+  if (typeof value !== 'number' && !(typeof value === 'string' && /^\d+(?:\.\d+)?$/.test(value.trim()))) {
+    return maximum;
+  }
+  const kbps = Math.floor(Number(value));
+  return Number.isFinite(kbps) && kbps > 0 ? Math.min(kbps, maximum) : maximum;
+}
+
+export function normalizeStream(stream) {
+  return {
+    ...FREE_PROFILE,
+    videoBitrate: boundedBitrate(stream?.videoBitrate, FREE_PROFILE.videoBitrate),
+    audioBitrate: boundedBitrate(stream?.audioBitrate, FREE_PROFILE.audioBitrate),
+  };
+}
 export async function applySenderProfile(connection, profile) {
  await Promise.all(connection.getSenders().map(async sender => {
   if (!sender.track) return;

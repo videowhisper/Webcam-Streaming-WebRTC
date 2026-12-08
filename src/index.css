@@ -2,6 +2,7 @@
 https://tailwindcss.com/docs/installation/using-vite
 */
 @import "tailwindcss";
+@source inline("collapse");
 
 /* Starter defaults must not override Tailwind utilities on media controls. */
 @layer base {

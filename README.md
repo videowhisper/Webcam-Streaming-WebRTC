@@ -1,8 +1,8 @@
 ## Version 2.0: separate Free/Pro model
 
-The outgoing Free profile is fixed at a target640×360,15fps, maximum750kbps video/32kbps audio, independent of host quality requests. Voice requests only a microphone; text requests no devices. Sender caps scale higher camera capture down; received media is not degraded to the receiver's own profile. Unsupported device constraints retry with ideal settings. Device/network limitations may provide less than the target.
+The Free app targets 640 × 360 at 15 fps. A host may request lower video or audio bitrates. The app applies the effective rates to publication and RTP senders, up to 750 kbps video and 32 kbps audio. Voice requests only a microphone. Text requests no devices. A viewer receives the published stream at the available quality. Unsupported device constraints retry with ideal settings.
 
-The last pre-separation app is retained as the protected `pre-free-pro-2026.11.17` tag. Use `SOURCE_DATE_EPOCH` (UTC Unix seconds) for a repeatable build timestamp. Prior GPL history remains available. Advanced quality controls live in the separately installed Videochat Pro companion; Free does not include a premium factory, unlock flag or CRM polling. WordPress hosts should change their bundled runtime only after qualifying existing-customer Pro availability and fallback/rollback.
+The last pre-separation app is retained as the protected `pre-free-pro-2026.11.17` tag. To reproduce the v2.0.1 distribution, use Node 22.12 or newer, run `npm ci`, then `SOURCE_DATE_EPOCH=1794873600 npm run build`. Run `node tests/stream-profile.mjs` and `npm run test:security-build`. WordPress embeds the files in `dist/assets/` and `dist/watermark.png`. Prior GPL history remains available. Advanced quality controls live in the separately installed Videochat Pro companion; Free does not include a premium factory, unlock flag or CRM polling. WordPress hosts should change their bundled runtime only after qualifying existing-customer Pro availability and fallback/rollback.
 
 # Webcam Streaming WebRTC
 
