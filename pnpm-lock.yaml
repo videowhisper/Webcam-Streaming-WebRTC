@@ -7,6 +7,10 @@ settings:
 overrides:
   deepmerge: 4.1.1
   workbox-build>glob: 14.0.6
+  cross-spawn: 7.1.2
+  terser: 5.51.4
+  glob>minimatch: 11.0.10
+  ws: 8.23.1
 
 importers:
 
@@ -14,7 +18,7 @@ importers:
     dependencies:
       '@tailwindcss/vite':
         specifier: ^4.1.0
-        version: 4.1.4(vite@6.4.6(jiti@2.4.2)(lightningcss@1.29.2)(terser@5.51.2))
+        version: 4.1.4(vite@6.4.6(jiti@2.4.2)(lightningcss@1.29.2)(terser@5.51.4))
       lucide-react:
         specifier: ^0.486.0
         version: 0.486.0(react@19.1.0)
@@ -54,7 +58,7 @@ importers:
         version: 19.1.2(@types/react@19.1.2)
       '@vitejs/plugin-react':
         specifier: ^4.3.4
-        version: 4.4.0(supports-color@7.2.0)(vite@6.4.6(jiti@2.4.2)(lightningcss@1.29.2)(terser@5.51.2))
+        version: 4.4.0(supports-color@7.2.0)(vite@6.4.6(jiti@2.4.2)(lightningcss@1.29.2)(terser@5.51.4))
       autoprefixer:
         specifier: ^10.4.21
         version: 10.4.21(postcss@8.5.32)
@@ -78,10 +82,10 @@ importers:
         version: 4.1.4
       vite:
         specifier: ^6.2.0
-        version: 6.4.6(jiti@2.4.2)(lightningcss@1.29.2)(terser@5.51.2)
+        version: 6.4.6(jiti@2.4.2)(lightningcss@1.29.2)(terser@5.51.4)
       vite-plugin-pwa:
         specifier: ^1.0.0
-        version: 1.3.0(supports-color@7.2.0)(vite@6.4.6(jiti@2.4.2)(lightningcss@1.29.2)(terser@5.51.2))(workbox-build@7.4.1(@types/babel__core@7.20.5)(supports-color@7.2.0))(workbox-window@7.4.1)
+        version: 1.3.0(supports-color@7.2.0)(vite@6.4.6(jiti@2.4.2)(lightningcss@1.29.2)(terser@5.51.4))(workbox-build@7.4.1(@types/babel__core@7.20.5)(supports-color@7.2.0))(workbox-window@7.4.1)
 
 packages:
 
@@ -1326,8 +1330,8 @@ packages:
     resolution: {integrity: sha512-52r6fkXgxv4GLMjmFcMWRx7X9bw071xTTdrDcdyPGRqU2oE+9pCG0bAOMifSBdLw0JRBZKEF0q3B55qPlLuE8g==}
     engines: {node: '>=6.4.0'}
 
-  cross-spawn@7.0.6:
-    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
+  cross-spawn@7.1.2:
+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
     engines: {node: '>= 8'}
 
   crypto-random-string@2.0.0:
@@ -1955,8 +1959,8 @@ packages:
     resolution: {integrity: sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==}
     engines: {node: '>= 0.4'}
 
-  minimatch@11.0.8:
-    resolution: {integrity: sha512-nFQuYSTVrGvysVBps5Ih+0BdnYFN/Cj3C816r6+p7yK+FHrVLGE4O4N9AFwykrlNlvM2HYt+Rad1Uiro6h88Ig==}
+  minimatch@11.0.10:
+    resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
     engines: {node: 20 || >=22}
 
   minimatch@3.1.5:
@@ -2308,8 +2312,8 @@ packages:
     resolution: {integrity: sha512-G13vtMYPT/J8A4X2SjdtBTphZlrp1gKv6hZiOjw14RCWg6GbHuQBGtjlx75xLbYV/wEc0D7G5K4rxKP/cXk8Bw==}
     engines: {node: '>=10'}
 
-  terser@5.51.2:
-    resolution: {integrity: sha512-bWnjSNscmuI+GJze6ZupnHP8G/cTcsJF+bXCeQknk2SHQsgbNJnLrqiH9jZ2W4STPVXH2mDKKRX3iwPhc9Cn/Q==}
+  terser@5.51.4:
+    resolution: {integrity: sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==}
     engines: {node: '>=10'}
     hasBin: true
 
@@ -2407,7 +2411,7 @@ packages:
       sass-embedded: '*'
       stylus: '*'
       sugarss: '*'
-      terser: ^5.16.0
+      terser: 5.51.4
       tsx: ^4.8.1
       yaml: ^2.4.2
     peerDependenciesMeta:
@@ -2508,8 +2512,8 @@ packages:
   workbox-window@7.4.1:
     resolution: {integrity: sha512-notZDH2u8VXaqyuD7xaqIfEFi6SRM4SUSd7ewe9PDsVqADuepxX2ZMY3uvuZGxzY5ZOsGC/vD3A/3smFtJt4/A==}
 
-  ws@8.21.3:
-    resolution: {integrity: sha512-201TZ/kPWxoPr/OKWjquZR1SWKXcvxdH+e1xrx89b3YbmzLMFCLfnaG1HFIgWzJOEWZ7MvpK++odZufgYR50Rw==}
+  ws@8.23.1:
+    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -3431,7 +3435,7 @@ snapshots:
     dependencies:
       serialize-javascript: 7.1.4
       smob: 1.6.2
-      terser: 5.51.2
+      terser: 5.51.4
     optionalDependencies:
       rollup: 4.68.2
 
@@ -3589,12 +3593,12 @@ snapshots:
       postcss: 8.5.32
       tailwindcss: 4.1.4
 
-  '@tailwindcss/vite@4.1.4(vite@6.4.6(jiti@2.4.2)(lightningcss@1.29.2)(terser@5.51.2))':
+  '@tailwindcss/vite@4.1.4(vite@6.4.6(jiti@2.4.2)(lightningcss@1.29.2)(terser@5.51.4))':
     dependencies:
       '@tailwindcss/node': 4.1.4
       '@tailwindcss/oxide': 4.1.4
       tailwindcss: 4.1.4
-      vite: 6.4.6(jiti@2.4.2)(lightningcss@1.29.2)(terser@5.51.2)
+      vite: 6.4.6(jiti@2.4.2)(lightningcss@1.29.2)(terser@5.51.4)
 
   '@trickfilm400/rollup-plugin-off-main-thread@3.0.0-pre1':
     dependencies:
@@ -3640,14 +3644,14 @@ snapshots:
 
   '@types/trusted-types@2.0.7': {}
 
-  '@vitejs/plugin-react@4.4.0(supports-color@7.2.0)(vite@6.4.6(jiti@2.4.2)(lightningcss@1.29.2)(terser@5.51.2))':
+  '@vitejs/plugin-react@4.4.0(supports-color@7.2.0)(vite@6.4.6(jiti@2.4.2)(lightningcss@1.29.2)(terser@5.51.4))':
     dependencies:
       '@babel/core': 7.29.13(supports-color@7.2.0)
       '@babel/plugin-transform-react-jsx-self': 7.25.9(@babel/core@7.29.13(supports-color@7.2.0))
       '@babel/plugin-transform-react-jsx-source': 7.25.9(@babel/core@7.29.13(supports-color@7.2.0))
       '@types/babel__core': 7.20.5
       react-refresh: 0.17.0
-      vite: 6.4.6(jiti@2.4.2)(lightningcss@1.29.2)(terser@5.51.2)
+      vite: 6.4.6(jiti@2.4.2)(lightningcss@1.29.2)(terser@5.51.4)
     transitivePeerDependencies:
       - supports-color
 
@@ -3811,7 +3815,7 @@ snapshots:
     dependencies:
       browserslist: 4.29.5
 
-  cross-spawn@7.0.6:
+  cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
@@ -3886,7 +3890,7 @@ snapshots:
       '@socket.io/component-emitter': 3.1.2
       debug: 4.4.3(supports-color@7.2.0)
       engine.io-parser: 5.2.3
-      ws: 8.21.3
+      ws: 8.23.1
       xmlhttprequest-ssl: 2.1.2
     transitivePeerDependencies:
       - bufferutil
@@ -4053,7 +4057,7 @@ snapshots:
       '@types/estree': 1.0.10
       ajv: 6.15.0
       chalk: 4.1.2
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       debug: 4.4.3(supports-color@7.2.0)
       escape-string-regexp: 4.0.0
       eslint-scope: 8.4.0
@@ -4203,7 +4207,7 @@ snapshots:
 
   glob@14.0.6:
     dependencies:
-      minimatch: 11.0.8
+      minimatch: 11.0.10
       minipass: 7.1.3
       path-scurry: 3.0.0
 
@@ -4499,7 +4503,7 @@ snapshots:
 
   math-intrinsics@1.1.0: {}
 
-  minimatch@11.0.8:
+  minimatch@11.0.10:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.0.13
@@ -4911,7 +4915,7 @@ snapshots:
       type-fest: 0.16.0
       unique-string: 2.0.0
 
-  terser@5.51.2:
+  terser@5.51.4:
     dependencies:
       '@jridgewell/source-map': 0.3.6
       acorn: 8.19.0
@@ -4997,18 +5001,18 @@ snapshots:
     dependencies:
       punycode: 2.3.1
 
-  vite-plugin-pwa@1.3.0(supports-color@7.2.0)(vite@6.4.6(jiti@2.4.2)(lightningcss@1.29.2)(terser@5.51.2))(workbox-build@7.4.1(@types/babel__core@7.20.5)(supports-color@7.2.0))(workbox-window@7.4.1):
+  vite-plugin-pwa@1.3.0(supports-color@7.2.0)(vite@6.4.6(jiti@2.4.2)(lightningcss@1.29.2)(terser@5.51.4))(workbox-build@7.4.1(@types/babel__core@7.20.5)(supports-color@7.2.0))(workbox-window@7.4.1):
     dependencies:
       debug: 4.4.3(supports-color@7.2.0)
       pretty-bytes: 6.1.1
       tinyglobby: 0.2.17
-      vite: 6.4.6(jiti@2.4.2)(lightningcss@1.29.2)(terser@5.51.2)
+      vite: 6.4.6(jiti@2.4.2)(lightningcss@1.29.2)(terser@5.51.4)
       workbox-build: 7.4.1(@types/babel__core@7.20.5)(supports-color@7.2.0)
       workbox-window: 7.4.1
     transitivePeerDependencies:
       - supports-color
 
-  vite@6.4.6(jiti@2.4.2)(lightningcss@1.29.2)(terser@5.51.2):
+  vite@6.4.6(jiti@2.4.2)(lightningcss@1.29.2)(terser@5.51.4):
     dependencies:
       esbuild: 0.25.2
       fdir: 6.5.0(picomatch@4.0.7)
@@ -5020,7 +5024,7 @@ snapshots:
       fsevents: 2.3.3
       jiti: 2.4.2
       lightningcss: 1.29.2
-      terser: 5.51.2
+      terser: 5.51.4
 
   which-boxed-primitive@1.1.1:
     dependencies:
@@ -5182,7 +5186,7 @@ snapshots:
       '@types/trusted-types': 2.0.7
       workbox-core: 7.4.1
 
-  ws@8.21.3: {}
+  ws@8.23.1: {}
 
   xmlhttprequest-ssl@2.1.2: {}
 

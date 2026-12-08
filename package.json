@@ -1,7 +1,7 @@
 {
   "name": "webcam-streaming-webrtc",
   "private": true,
-  "version": "2.0.1",
+  "version": "2.0.2",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -44,7 +44,13 @@
   "overrides": {
     "deepmerge": "4.1.1",
     "workbox-build": {
-      "glob": "14.0.6"
-    }
+      "glob": {
+        ".": "14.0.6",
+        "minimatch": "11.0.10"
+      }
+    },
+    "cross-spawn": "7.1.2",
+    "terser": "5.51.4",
+    "ws": "8.23.1"
   }
 }
