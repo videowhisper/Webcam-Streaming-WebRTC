@@ -2,9 +2,21 @@
 
 The Free app targets 640 × 360 at 15 fps. A host may request lower video or audio bitrates. The app applies the effective rates to publication and RTP senders, up to 750 kbps video and 32 kbps audio. Voice requests only a microphone. Text requests no devices. A viewer receives the published stream at the available quality. Unsupported device constraints retry with ideal settings.
 
-The last pre-separation app is retained as the protected `pre-free-pro-2026.11.17` tag. To reproduce the v2.0.2 distribution, use Node 22.12 or newer, run `npm ci`, then `SOURCE_DATE_EPOCH=1794873600 npm run build`. Run `node tests/stream-profile.mjs` and `npm run test:security-build`. WordPress embeds the files in `dist/assets/` and `dist/watermark.png`. Prior GPL history remains available. Advanced quality controls live in the separately installed Videochat Pro companion; Free does not include a premium factory, unlock flag or CRM polling. WordPress hosts should change their bundled runtime only after qualifying existing-customer Pro availability and fallback/rollback.
+The last pre-separation app is retained as the protected `pre-free-pro-2026.11.17` tag. To reproduce the v2.0.2 distribution, use Node 22.12 or newer, run `npm ci`, then `SOURCE_DATE_EPOCH=1794873600 npm run build`. Run `node tests/stream-profile.mjs` and `npm run test:security-build`. The v2.0.2 WordPress packages embedded the files in `dist/assets/` and `dist/watermark.png`. Modern WordPress hosts can use the separate build below. Prior GPL history remains available. Advanced quality controls live in the separately installed Videochat Pro companion; Free does not include a premium factory, unlock flag or CRM polling. WordPress hosts should change their bundled runtime only after qualifying existing-customer Pro availability and fallback/rollback.
 
 # Webcam Streaming WebRTC
+## WordPress build
+
+Use Node 22.12 or newer and install with `npm ci` or `pnpm install --frozen-lockfile`. From the v2.0.3 release, build with:
+
+```sh
+SOURCE_DATE_EPOCH=1796774400 npm run build:wordpress
+```
+
+The `dist-wordpress/` output uses WordPress 6.9 or newer. Copy `app-assets.json`, the complete `assets/` directory, and `watermark.png` together. Read the `index.html` entry in the manifest, enqueue its CSS and JavaScript with WordPress, and mark the JavaScript entry as a module. Give that entry the registered `wp-element` and `react-jsx-runtime` dependencies. They supply the React, React DOM, and JSX runtime used by the app. Preserve the relative chunk paths and inject the WordPress configuration before the entry. This build has no service worker.
+
+The standalone `npm run build` still produces `dist/` with its own matching React and ReactDOM pair and a service worker. For a reproducible standalone v2.0.3 build, use the same `SOURCE_DATE_EPOCH`. Keep both lockfiles in sync when changing dependencies.
+
 
 ## Dependency security maintenance — 2026-12-08
 

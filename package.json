@@ -1,7 +1,7 @@
 {
   "name": "webcam-streaming-webrtc",
   "private": true,
-  "version": "2.0.2",
+  "version": "2.0.3",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,14 +12,15 @@
     "test:e2e:ui": "playwright test --ui",
     "preview": "vite preview",
     "deploy": "NODE_ENV=production vite build",
-    "test:security-build": "node tests/security-build.mjs"
+    "test:security-build": "node tests/security-build.mjs",
+    "build:wordpress": "vite build --mode wordpress"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.0",
     "lucide-react": "^0.486.0",
     "prop-types": "^15.8.1",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "react-router-dom": "^7.4.1",
     "socket.io-client": "^4.8.1",
     "zustand": "^5.0.3"

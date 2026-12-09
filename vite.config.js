@@ -5,6 +5,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 import fs from 'fs';
 import process from 'node:process';
 import path from 'path';
+import { wordpressReact } from './wordpress-react.mjs';
 
 // Get current date and time for build timestamp
 const now = new Date(Number(process.env.SOURCE_DATE_EPOCH || Math.floor(Date.now()/1000))*1000);
@@ -12,7 +13,8 @@ const buildTimestamp = now.toISOString();
 const buildDate = now.toISOString().slice(0,10);
 const buildTime = now.toISOString().slice(11,19)+' UTC';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  build: mode === 'wordpress' ? { outDir: 'dist-wordpress', manifest: 'app-assets.json' } : {},
   // Add base path for subfolder deployment
   base: './', 
   publicDir: false,
@@ -34,9 +36,10 @@ export default defineConfig({
     }
   },
   plugins: [
+    mode === 'wordpress' && wordpressReact(),
     react(),
     tailwindcss(),
-    VitePWA({
+    mode !== 'wordpress' && VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'favicon.ico'],
       workbox: { globIgnores: ['**/config.json', '**/login.json'], navigateFallbackDenylist: [/\/(?:config|auth)\.php/] },
@@ -73,4 +76,4 @@ export default defineConfig({
       },
     }
   ],
-});
+}));

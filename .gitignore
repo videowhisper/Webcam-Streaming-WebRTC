@@ -50,3 +50,5 @@ playwright-report/
 test-results/
 *.log
 release/
+
+/dist-wordpress/

@@ -7,3 +7,6 @@ overrides:
   terser: 5.51.4
   'glob>minimatch': 11.0.10
   ws: 8.23.1
+
+allowBuilds:
+  esbuild: true
