@@ -5,7 +5,7 @@ import { Wifi, WifiOff, SwitchCamera, Loader, Mic, MicOff, RefreshCcw } from 'lu
 import useAppStore from '../store/appStore';
 
 export default function BroadcastWebRTC() {
-  const { config, socket, peerConfig, setPeerConfig } = useAppStore();
+  const { config, socket, setPeerConfig } = useAppStore();
   const videoRef = useRef(null);
   const hasMounted = useRef(false);
   const hasPublishedRef = useRef(false); // Ref to track if we have already published
@@ -169,7 +169,7 @@ export default function BroadcastWebRTC() {
 
   // Handle socket messages
   function handleSocketMessage(message) {
-    if (isDevMode()) console.debug('BroadcastWebRTC Socket message received:', message);
+    if (isDevMode()) console.debug('BroadcastWebRTC Socket message received:', message.type);
 
     if (message.type === "peers") {
       // Store ICE server configuration
@@ -237,15 +237,10 @@ export default function BroadcastWebRTC() {
 
     if (isDevMode()) console.debug('BroadcastWebRTC Adding peer connection for:', peerID);
 
-    // Always use the latest peerConfig via ref to avoid stale ICE config
-    if (!BroadcastWebRTC.peerConfigRef) {
-      BroadcastWebRTC.peerConfigRef = { current: peerConfig };
-    }
-    // Keep ref updated
-    BroadcastWebRTC.peerConfigRef.current = peerConfig;
-
-    if (isDevMode()) console.debug('BroadcastWebRTC Creating peer connection for:', peerID, 'with config:', BroadcastWebRTC.peerConfigRef.current);
-    const pc = new RTCPeerConnection(BroadcastWebRTC.peerConfigRef.current);
+    // The socket listener predates the peers message. Read the store synchronously
+    // and use the same ICE configuration for the publisher and its viewer.
+    const peerConfig = useAppStore.getState().peerConfig;
+    const pc = new RTCPeerConnection(peerConfig);
     peerConnections.current[peerID] = pc;
 
     // Track senders to apply bitrate limits
@@ -347,7 +342,7 @@ export default function BroadcastWebRTC() {
             target: peerID,
             type: "offer",
             content: pc.localDescription,
-            peerConfig: peerConfig
+            peerConfig
           });
           if (isDevMode()) console.debug('BroadcastWebRTC Offer sent to peer:', peerID);
         })

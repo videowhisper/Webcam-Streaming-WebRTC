@@ -201,7 +201,7 @@ export default function useBroadcastWebRTC({
 
   // Handle generic socket messages (WebRTC signaling)
   const handleSocketMessage = useCallback((message) => {
-    if (isDevMode()) console.debug('useBroadcastWebRTC: Socket message received:', message);
+    if (isDevMode()) console.debug('useBroadcastWebRTC: Socket message received:', message.type);
 
     if (!username) return; // Need username to filter self
 
@@ -328,12 +328,11 @@ export default function useBroadcastWebRTC({
       return;
     }
 
-    if (isDevMode()) console.debug('useBroadcastWebRTC: Add RTCPeerConnection', peerID, peerConfigRef.current);
+    if (isDevMode()) console.debug('useBroadcastWebRTC: Add RTCPeerConnection', peerID);
 
     // Create new peer connection using current peerConfig from store (not ref)
     // Use getState() to get the most recent peerConfig, bypassing ref timing issues
     const currentPeerConfig = useAppStore.getState().peerConfig;
-    if (isDevMode()) console.debug('useBroadcastWebRTC: Using peerConfig from store:', currentPeerConfig);
     const pc = new RTCPeerConnection(currentPeerConfig);
     peerConnections.current[peerID] = pc;
 
@@ -468,7 +467,7 @@ export default function useBroadcastWebRTC({
             target: peerID,
             type: "offer",
             content: pc.localDescription,
-            peerConfig: peerConfigRef.current, // Send current peerConfig from ref
+            peerConfig: currentPeerConfig, // Use the same snapshot as the publishing peer.
             channel: roomName // Send the room name
           };
           if (isDevMode()) console.debug('useBroadcastWebRTC: Sending offer with messagePeer', message);
