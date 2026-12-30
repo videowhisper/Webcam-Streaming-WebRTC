@@ -22,6 +22,10 @@ The `dist-wordpress/` output uses WordPress 6.9 or newer. Copy `app-assets.json`
 The standalone `npm run build` still produces `dist/` with its own matching React and ReactDOM pair and a service worker. For a reproducible standalone v2.0.4 build, use the same `SOURCE_DATE_EPOCH`. Keep both lockfiles in sync when changing dependencies.
 
 
+## Build dependency security · December 30, 2026
+
+Workbox uses glob to discover service worker assets. The npm and pnpm locks pin its minimatch dependency to 11.0.30 for [CVE-2026-162207](https://github.com/advisories/GHSA-p9q2-3w37-w9wr). Keep both overrides in sync. After building, run `npm run test:security-build` to check the resolved version, asset discovery, cancellation and precache exclusions.
+
 ## Dependency security maintenance — 2026-12-08
 
 Both lockfiles use cross-spawn 7.1.2, Terser 5.51.4, Workbox glob’s minimatch 11.0.10, and ws 8.23.1. The reproducible browser distribution matches v2.0.1. Use `SOURCE_DATE_EPOCH=1794873600` when checking distribution parity.

@@ -5,7 +5,7 @@ overrides:
   'workbox-build>glob': 14.0.6
   cross-spawn: 7.1.2
   terser: 5.51.4
-  'glob>minimatch': 11.0.10
+  'glob>minimatch': 11.0.30
   ws: 8.23.1
 
 allowBuilds:

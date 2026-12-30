@@ -6,6 +6,12 @@ import { resolve } from 'node:path';
 const require = createRequire(import.meta.url);
 const pwaRequire = createRequire(require.resolve('vite-plugin-pwa'));
 const workboxRequire = createRequire(pwaRequire.resolve('workbox-build'));
+// Check Workbox's actual glob dependency, since ESLint also installs older major versions.
+const globRequire = createRequire(workboxRequire.resolve('glob'));
+const minimatchVersion = globRequire('minimatch/package.json').version;
+assert.equal(minimatchVersion, require('../package.json').overrides['workbox-build'].glob.minimatch);
+const [major, minor, patch] = minimatchVersion.split('.').map(Number);
+assert(major !== 11 || minor > 0 || patch >= 25, 'CVE-2026-162207 requires a patched minimatch');
 const { glob, globSync } = workboxRequire('glob');
 const entryFiles = globSync('dist/assets/*.js', { cwd: process.cwd() });
 assert(entryFiles.length >= 3, 'Workbox glob API discovers the generated app entries');

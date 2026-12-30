@@ -47,7 +47,7 @@
     "workbox-build": {
       "glob": {
         ".": "14.0.6",
-        "minimatch": "11.0.10"
+        "minimatch": "11.0.30"
       }
     },
     "cross-spawn": "7.1.2",
