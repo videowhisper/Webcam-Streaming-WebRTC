@@ -22,6 +22,10 @@ The `dist-wordpress/` output uses WordPress 6.9 or newer. Copy `app-assets.json`
 The standalone `npm run build` still produces `dist/` with its own matching React and ReactDOM pair and a service worker. For a reproducible standalone v2.0.4 build, use the same `SOURCE_DATE_EPOCH`. Keep both lockfiles in sync when changing dependencies.
 
 
+## Build dependency security · December 31, 2026
+
+Workbox asset discovery now uses glob 15.0.20 with minimatch 11.0.31. This addresses [CVE-2026-162268](https://github.com/advisories/GHSA-w4g8-mp59-hhc3), [CVE-2026-162270](https://github.com/advisories/GHSA-ph72-6qx5-m2gq), [CVE-2026-162274](https://github.com/advisories/GHSA-c2rc-mfgr-7g6v) and [CVE-2026-162277](https://github.com/advisories/GHSA-hp5p-9wvv-f553). Use js-yaml 4.3.3 and ws 8.23.4 for the associated tooling and transport updates. Keep the npm and pnpm overrides aligned, including the minimatch override. Check the dependency loaded by Workbox with `npm run test:security-build` after building, then compare the precache and generated files with the previous build.
+
 ## Build dependency security · December 30, 2026
 
 Workbox uses glob to discover service worker assets. The npm and pnpm locks pin its minimatch dependency to 11.0.30 for [CVE-2026-162207](https://github.com/advisories/GHSA-p9q2-3w37-w9wr). Keep both overrides in sync. After building, run `npm run test:security-build` to check the resolved version, asset discovery, cancellation and precache exclusions.

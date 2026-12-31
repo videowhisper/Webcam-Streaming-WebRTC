@@ -1,12 +1,13 @@
 packages:
   - '.'
 overrides:
+  js-yaml: 4.3.3
   deepmerge: 4.1.1
-  'workbox-build>glob': 14.0.6
+  'workbox-build>glob': 15.0.20
   cross-spawn: 7.1.2
   terser: 5.51.4
-  'glob>minimatch': 11.0.30
-  ws: 8.23.1
+  'glob>minimatch': 11.0.31
+  ws: 8.23.4
 
 allowBuilds:
   esbuild: true
